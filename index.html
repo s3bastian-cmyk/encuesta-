@@ -181,25 +181,166 @@ function siguiente(){
 }
 
 function acepto(){
-    document.body.innerHTML = `
-    <div style="
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    color:white;
-    text-align:center;
-    flex-direction:column;">
 
-    <h1>❤️ Gracias por decir que sí ❤️</h1>
-    <br>
-    <h2>Prometo hacerte muy feliz, Alejandra.</h2>
+document.body.innerHTML = `
 
-    </div>`;
+<div id="pantallaFinal" style="
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:black;
+color:white;
+font-family:Georgia, serif;
+font-size:40px;
+text-align:center;
+">
+
+❤️ Cargando nuestro futuro... ❤️
+
+</div>
+
+`;
+
+setTimeout(()=>{
+
+document.body.innerHTML = `
+
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+height:100vh;
+background:black;
+color:white;
+text-align:center;
+padding:20px;
+overflow:hidden;
+">
+
+<h1 style="
+font-size:70px;
+margin-bottom:20px;
+animation:latir 1s infinite;
+">
+❤️
+</h1>
+
+<h1 style="margin-bottom:20px;">
+¡Me hiciste el hombre más feliz del mundo!
+</h1>
+
+<h2 style="max-width:800px;">
+Gracias por estos 8 meses de risas, de conversaciones interminables y por convertirte en una de las personas mas importantes de mi vida ❤️
+</h2>
+
+<br>
+
+<p style="
+font-size:24px;
+max-width:900px;
+line-height:1.8;
+">
+
+Prometo cuidarte.
+
+Prometo respetarte.
+
+Prometo apoyarte cuando más lo necesites.
+
+Prometo celebrar tus alegrías como si fueran mías.
+
+Prometo estar contigo en los días buenos y en los difíciles.
+
+Prometo escucharte.
+
+Prometo hacerte reír.
+
+Y sobre todo...
+
+Prometo quererte cada día más. ❤️
+
+</p>
+
+<br>
+
+<h2>
+✨ Hoy comienza oficialmente nuestra historia ✨
+</h2>
+
+<br>
+
+<h1>
+❤️ Te quiero muchísimo ❤️
+</h1>
+
+</div>
+
+<style>
+
+@keyframes latir{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.2);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+</style>
+
+`;
+
+lanzarCorazones();
+
+},3000);
+
+}
+
+function lanzarCorazones(){
+
+setInterval(()=>{
+
+const corazon = document.createElement("div");
+
+corazon.innerHTML = ["❤️","💖","💕","💘","💝"][Math.floor(Math.random()*5)];
+
+corazon.style.position = "fixed";
+
+corazon.style.left = Math.random()*100 + "vw";
+
+corazon.style.top = "100vh";
+
+corazon.style.fontSize = (30 + Math.random()*40) + "px";
+
+corazon.style.zIndex = "9999";
+
+corazon.style.transition = "all 5s linear";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.style.top = "-100px";
+},100);
+
+setTimeout(()=>{
+corazon.remove();
+},5000);
+
+},120);
+
 }
 
 // CAMBIA ESTA FECHA POR EL DÍA EN QUE EMPEZARON A HABLAR
-const fechaInicio = new Date("2025-10-05");
+const fechaInicio = new Date("2025 31 de octubre");
 
 function actualizarContador() {
 
