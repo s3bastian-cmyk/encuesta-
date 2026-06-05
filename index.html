@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Alejandra ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:black;
+    color:white;
+    font-family:Georgia, serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    padding:20px;
+    z-index:2;
+}
+
+#texto{
+    font-size:30px;
+    line-height:1.8;
+    min-height:250px;
+}
+
+#contador{
+    margin-top:20px;
+    font-size:20px;
+    color:#ff99aa;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff3366;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.corazon{
+    position:absolute;
+    color:red;
+    animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+#pregunta{
+    display:none;
+    margin-top:30px;
+}
+
+#si{
+    margin-right:15px;
+}
+
+#no{
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="texto">
+        Hola Alejandra ❤️
+    </div>
+
+    <div id="contador"></div>
+
+    <button onclick="siguiente()">
+        Sigue leyendo...
+    </button>
+
+    <div id="pregunta">
+        <h1>¿Quieres ser mi novia? ❤️</h1>
+        <br>
+
+        <button id="si" onclick="acepto()">
+            Sí ❤️
+        </button>
+
+        <button id="no">
+            No 😅
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+const mensajes = [
+
+"En el silencio de mis noches más tristes...",
+
+"Había un vacío que las palabras no podían describir...",
+
+"Pensé que algunas personas simplemente llegan y se van...",
+
+"Pero entonces apareciste tú...",
+
+"Y sin darme cuenta comenzaste a ocupar un lugar especial en mi vida.",
+
+"Lo que empezó con una conversación cualquiera...",
+
+"Terminó convirtiéndose en una de las mejores partes de mis días.",
+
+"Han pasado 8 meses hablando contigo...",
+
+"8 meses de risas...",
+
+"8 meses de conversaciones que nunca quería que terminaran...",
+
+"8 meses en los que aprendí a admirarte cada vez más.",
+
+"Me gusta tu forma de ser.",
+
+"Me gusta cómo me haces sentir.",
+
+"Me gusta la tranquilidad que encuentro cuando hablo contigo.",
+
+"Y sobre todo...",
+
+"Me gusta la persona en la que me convierto cuando estás cerca.",
+
+"Por eso hoy quiero decirte algo que llevo guardando hace tiempo...",
+
+"Alejandra...",
+
+"Me enamoré de ti ❤️"
+
+];
+
+let i = 0;
+
+function siguiente(){
+
+    if(i < mensajes.length){
+        document.getElementById("texto").innerHTML = mensajes[i];
+        i++;
+    }
+    else{
+        document.getElementById("texto").style.display = "none";
+        document.getElementById("contador").style.display = "none";
+        document.querySelector("button").style.display = "none";
+        document.getElementById("pregunta").style.display = "block";
+    }
+}
+
+function acepto(){
+    document.body.innerHTML = `
+    <div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    text-align:center;
+    flex-direction:column;">
+
+    <h1>❤️ Gracias por decir que sí ❤️</h1>
+    <br>
+    <h2>Prometo hacerte muy feliz, Alejandra.</h2>
+
+    </div>`;
+}
+
+// CAMBIA ESTA FECHA POR EL DÍA EN QUE EMPEZARON A HABLAR
+const fechaInicio = new Date("2025-10-05");
+
+function actualizarContador() {
+
+    const hoy = new Date();
+
+    const diferencia = hoy - fechaInicio;
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+    document.getElementById("contador").innerHTML =
+    `❤️ ${dias} días desde que empezó esta bonita historia ❤️`;
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+
+const no = document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    no.style.position="absolute";
+    no.style.left=x+"px";
+    no.style.top=y+"px";
+});
+
+setInterval(()=>{
+
+    const corazon = document.createElement("div");
+
+    corazon.classList.add("corazon");
+
+    corazon.innerHTML="❤️";
+
+    corazon.style.left=Math.random()*100+"vw";
+
+    corazon.style.fontSize=(20+Math.random()*25)+"px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },6000);
+
+},300);
+
+</script>
+
+</body>
+</html>
